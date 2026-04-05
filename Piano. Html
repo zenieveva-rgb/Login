@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Piano Tiles</title>
+<style>
+body{background-color:black;margin:0}
+.tiles{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
+.tile-row{display:flex;width:100%}
+.tile{width:25%;height:100px;background-color:white;margin:2px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);animation:fall 1s}
+@keyframes fall{0%{transform:translateY(-100%)}100%{transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="tiles" id="tiles">
+<div class="tile-row">
+<div class="tile" onclick="clickTile(this)"></div>
+<div class="tile" onclick="clickTile(this)"></div>
+<div class="tile" onclick="clickTile(this)"></div>
+<div class="tile" onclick="clickTile(this)"></div>
+</div>
+<!-- Add more tile rows here -->
+</div>
+<script>
+let score = 0;
+setInterval(addTileRow, 1000);
+function addTileRow() {
+const tileRow = document.createElement("div");
+tileRow.className = "tile-row";
+for (let i = 0; i < 4; i++) {
+const tile = document.createElement("div");
+tile.className = "tile";
+tile.onclick = function () {
+clickTile(this);
+};
+tileRow.appendChild(tile);
+}
+document.getElementById("tiles").appendChild(tileRow);
+}
+function clickTile(tile) {
+tile.style.background-color = "green";
+score++;
+setTimeout(function () {
+tile.style.background-color = "white";
+}, 100);
+}
+</script>
+</body>
+</html>
